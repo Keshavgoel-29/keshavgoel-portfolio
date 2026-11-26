@@ -3,7 +3,7 @@ import {
   ArrowUpRight, ArrowRight, Award, BookOpen, Bot, Briefcase, Check, ChevronRight, Command, Copy, Cpu,
   Database, FileText, FlaskConical, GraduationCap, Layers, Mail, Menu, Network, Plane, Radar, ScanEye,
   Search, Send, ShieldCheck, Smartphone, Sparkles, Terminal, Trophy, Workflow, X, Bug, Brain, Clock,
-  Gauge, TriangleAlert, Hammer, Rocket,
+  Gauge, TriangleAlert, Hammer, Rocket, GitBranch,
 } from 'lucide-react';
 import { PHOTO, DRDO, INTERNSELITE, NPTEL, GDG, NXT, NXTP } from './assets.js';
 
@@ -13,70 +13,72 @@ const LINKS = {
   github: 'https://github.com/Keshavgoel-29',
   linkedin: 'https://www.linkedin.com/in/keshavgoel29',
   email: 'goelkeshav29@gmail.com',
-  resume: '', // put a hosted PDF URL here when deployed; empty opens the in-page résumé
+  resume: '', // put a hosted PDF URL here; empty opens the in-page résumé
 };
 
 const NAV = [
-  ['work', 'Work'],
+  ['work', 'Experience'],
   ['research', 'Research'],
   ['projects', 'Projects'],
+  ['ai', 'AI toolkit'],
   ['journey', 'Journey'],
-  ['ai', 'AI-native'],
-  ['credentials', 'Credentials'],
+  ['credentials', 'Certificates'],
   ['contact', 'Contact'],
 ];
 
 const STATS = [
-  { value: 0.815, dec: 3, label: 'Pooled F1 at DRDO, up from 0.594' },
-  { value: 290, suffix: '', label: 'End-to-end checks on a live booking platform' },
+  { value: 0.815, dec: 3, label: 'F1 score on my DRDO detection pipeline (started at 0.594)' },
+  { value: 290, suffix: '', label: 'test cases run on a live booking platform' },
   { value: 400, suffix: '+', label: 'LeetCode problems solved' },
-  { value: 8.4, dec: 2, label: 'CGPA, B.Tech CSE' },
+  { value: 8.4, dec: 2, label: 'CGPA in B.Tech CSE' },
 ];
 
+// [[text]] = highlighted key skill
 const EXPERIENCE = [
   {
     org: 'IRDE, DRDO',
-    place: 'Dehradun · Ministry of Defence',
+    place: 'Dehradun',
     role: 'Research Intern',
     when: 'Jun 2026 – Aug 2026',
     tag: 'Rated Outstanding',
     icon: Radar,
     summary:
-      'Detecting armoured vehicles hidden by their own dust and smoke, under Dr. Vaibhav Gupta (Technical Officer ‘C’).',
+      'I worked on detecting tanks that are hidden by their own dust and smoke, under Dr. Vaibhav Gupta (Technical Officer ‘C’).',
     points: [
-      'Built a detection and segmentation pipeline: YOLOv8s + Segment Anything (SAM), MOG2 background subtraction, CLAHE enhancement and MiDaS depth.',
-      'Hand-annotated a 300-frame evaluation set across five video sequences in CVAT, held out from all tuning; fine-tuned YOLOv8s on 119 images with a frozen backbone.',
-      'Ran a seven-variant ablation with bootstrap confidence intervals and McNemar significance tests, lifting pooled F1 from 0.594 to 0.815 without changing the model.',
-      'Co-authored the paper, now submitted to an Elsevier journal (impact factor 9.4).',
+      'Built the detection pipeline: [[YOLOv8s]] for detection, [[Segment Anything (SAM)]] for the outline, plus [[MOG2]], [[CLAHE]] and [[MiDaS]] depth.',
+      'Annotated a 300-frame test set from five videos in [[CVAT]] and kept it out of all tuning. Fine-tuned YOLOv8s on 119 images with a [[frozen backbone]].',
+      'Compared seven versions of the pipeline using [[bootstrap confidence intervals]] and [[McNemar’s test]]. F1 went from 0.594 to 0.815 without changing the model.',
+      'Co-wrote a paper on it, now submitted to an [[Elsevier journal (IF 9.4)]].',
     ],
-    metrics: [['0.594 → 0.815', 'pooled F1'], ['7', 'ablation variants'], ['300', 'held-out frames']],
+    metrics: [['0.594 → 0.815', 'F1 score'], ['7', 'versions compared'], ['300', 'test frames']],
     stack: ['Python', 'PyTorch', 'YOLOv8', 'SAM', 'OpenCV', 'CVAT'],
   },
   {
     org: 'IRDE, DRDO',
-    place: 'Part-time, for my DRDO mentor',
-    role: 'Developer · Internship Management Portal',
+    place: 'Part-time, for my mentor',
+    role: 'Developer, Internship Management Portal',
     when: '2026',
     icon: Layers,
-    summary: 'Built a web portal to manage the establishment’s internship programme, alongside the research work.',
-    points: ['Full-stack build: React + Vite front end, Express API, MongoDB.'],
+    summary: 'Alongside the research, I built a web portal to manage internships at IRDE.',
+    points: ['[[React + Vite]] front end, [[Express]] API and [[MongoDB]] database.'],
     stack: ['React', 'Vite', 'Express', 'MongoDB'],
   },
   {
     org: 'TeamSeafarers',
     place: 'Freelance',
-    role: 'End-to-end QA Engineer',
+    role: 'QA Tester (end to end)',
     when: 'Oct 2026',
     icon: Bug,
     summary:
-      'Tested the staging build of a maritime course-booking platform across its Institute and Seafarer portals, driving the browser with Claude.',
+      'Tested the staging site of a course-booking platform for seafarers, covering both the institute side and the student side.',
     points: [
-      'Ran about 290 checks across 16 modules: positive, negative and boundary cases, with cross-portal verification after every booking and payment.',
-      'Found 19 defects (6 high, 10 medium, 3 low), including UTC/IST date drift, silent session expiry and a discount that did not match what was charged.',
-      'Delivered a 34-page report with a defect register, reproduction steps and a release recommendation.',
+      'Ran about 290 checks across 16 modules, using [[Claude for browser automation]]. I handled the logins, OTPs and [[Razorpay test payments]] myself.',
+      'Wrote [[positive, negative and boundary test cases]] and checked every booking on both portals.',
+      'Found 19 bugs (6 high, 10 medium, 3 low), like dates saved in UTC but shown in IST, sessions that expired silently, and a discount that didn’t match what was charged.',
+      'Delivered a 34-page [[test report]] with a bug register and steps to reproduce each one.',
     ],
-    metrics: [['290', 'checks'], ['19', 'defects'], ['6', 'high severity']],
-    stack: ['Claude', 'Browser automation', 'Razorpay test mode', 'Test design'],
+    metrics: [['290', 'checks'], ['19', 'bugs found'], ['6', 'high severity']],
+    stack: ['Claude', 'Browser automation', 'Razorpay', 'Test design'],
   },
   {
     org: 'InternsElite',
@@ -84,225 +86,225 @@ const EXPERIENCE = [
     role: 'Cyber Security Intern',
     when: 'May 2024 – Jul 2024',
     icon: ShieldCheck,
-    summary: 'Internship in cyber security, 5 May to 20 July 2024.',
+    summary: 'My first internship, in [[cyber security]], from 5 May to 20 July 2024.',
     points: [],
     stack: ['Cyber security'],
   },
 ];
 
 const ABLATION = [
-  { id: 'V0', f1: 0.594, cfg: 'Baseline: original weights, enhanced input', note: 'Starting point.' },
-  { id: 'V1', f1: 0.704, cfg: 'V0 with raw-frame detection', note: 'Aligning inference preprocessing with training: +0.110.' },
-  { id: 'V2', f1: 0.569, cfg: 'Contaminated-label fine-tune', note: 'Kept on purpose as a documented failure: mixed label conventions made it worse.' },
-  { id: 'V3', f1: 0.697, cfg: 'Label conventions corrected', note: 'Fixing the 61.0% vs 12.3% box-area conflict.' },
-  { id: 'V4', f1: 0.709, cfg: 'Synthetic content removed', note: 'Eleven illustration frames taken out of training.' },
-  { id: 'V5', f1: 0.815, cfg: 'V4 with raw-frame detection', note: 'All data fixes combined. Same detector, same segmenter.' },
-  { id: 'V6', f1: 0.815, cfg: 'V5 with aspect-invariant gating', note: 'Structurally correct, no measurable change. Reported as a null result.' },
+  { id: 'V0', f1: 0.594, cfg: 'Original model, enhanced input', note: 'Where I started.' },
+  { id: 'V1', f1: 0.704, cfg: 'Same model, raw frames', note: 'The model was trained on raw frames, so feeding it raw frames fixed a lot: +0.110.' },
+  { id: 'V2', f1: 0.569, cfg: 'Fine-tuned on mixed labels', note: 'This one got worse. Two different labelling styles were mixed together. I kept it in to show it.' },
+  { id: 'V3', f1: 0.697, cfg: 'Labels fixed', note: 'Made all boxes follow one labelling style.' },
+  { id: 'V4', f1: 0.709, cfg: 'Cartoon frames removed', note: 'Took out 11 frames that were drawings, not real video.' },
+  { id: 'V5', f1: 0.815, cfg: 'Labels fixed + raw frames', note: 'All the data fixes together. Same model throughout.' },
+  { id: 'V6', f1: 0.815, cfg: 'V5 + portrait-video fix', note: 'Correct fix, but no change in score on this test set.' },
 ];
 
 const PIPELINE = [
-  ['CLAHE', 'Enhancement', 'Lifts local contrast so faint edges in haze show up.'],
-  ['YOLOv8s', 'Detection', 'Returns a box around the vehicle with a confidence score.'],
-  ['Geometric gates', 'Validation', 'Rejects boxes whose size or shape is implausible.'],
-  ['SAM ViT-B', 'Segmentation', 'Traces the vehicle outline inside the box.'],
-  ['Area checks', 'Mask gating', 'Rejects outlines that bleed into the dust cloud.'],
-  ['last_good_bbox', 'Temporal reuse', 'Holds the last valid result through a single failed frame.'],
-  ['Outline overlay', 'Rendering', 'Draws the boundary without hiding the vehicle.'],
+  ['CLAHE', 'Enhance', 'Boosts contrast so faint edges in dust become visible.'],
+  ['YOLOv8s', 'Detect', 'Finds the vehicle and draws a box around it.'],
+  ['Geometric checks', 'Validate', 'Throws away boxes with an unrealistic size or shape.'],
+  ['SAM ViT-B', 'Segment', 'Traces the exact outline of the vehicle inside the box.'],
+  ['Area checks', 'Filter', 'Rejects outlines that spill into the dust cloud.'],
+  ['last_good_bbox', 'Smooth', 'Keeps the last good result if one frame fails.'],
+  ['Outline overlay', 'Draw', 'Draws the outline without covering the vehicle.'],
 ];
 
 const FINDINGS = [
   {
-    title: 'Two label conventions, one dataset',
-    body: 'Model-generated labels covered a median 61.0% of the frame, hand-drawn ones 12.3%. The detector learned the wrong one.',
+    title: 'Two labelling styles mixed together',
+    body: 'Auto-generated boxes covered 61% of the frame on average, hand-drawn ones 12%. The model learned the wrong one.',
   },
   {
-    title: 'Enhanced at inference, not in training',
-    body: 'CLAHE at run time on a detector trained on raw frames gave F1 of exactly 0.000 on one sequence, across four separately trained models.',
+    title: 'Different input at test time',
+    body: 'Contrast enhancement was on during testing but not training. Result: F1 of exactly 0 on one video, with four different models.',
   },
   {
-    title: 'Deleting data did not delete the habit',
-    body: 'Removing 11 illustration frames and retraining raised false triggers on that content from 80/116 to 115/116 frames.',
+    title: 'Deleting bad data didn’t undo it',
+    body: 'After removing 11 drawing frames and retraining, false alarms on that drawing went up, from 80 to 115 out of 116 frames.',
   },
   {
-    title: 'Better in-domain, worse out of it',
-    body: 'On the one sequence with no training frames, the earliest model beat the final one: 0.442 vs 0.356. Reported, not hidden.',
+    title: 'Better on known videos, worse on new ones',
+    body: 'On the one video it never trained on, the first model beat the final one (0.442 vs 0.356). I reported it anyway.',
   },
 ];
 
 const PROJECTS = [
   {
     id: 'tank',
-    title: 'Occluded Armoured Vehicle Detection',
-    kicker: 'Research · DRDO',
+    title: 'Tank Detection in Dust and Smoke',
+    kicker: 'Research at DRDO',
     status: 'Paper submitted',
     cat: 'ai',
     icon: ScanEye,
-    blurb: 'Finding tanks inside their own dust and smoke with YOLOv8s + SAM, and proving which fixes actually mattered.',
+    blurb: 'Detecting armoured vehicles hidden in their own dust using [[YOLOv8s]] and [[SAM]], and testing which fixes actually helped.',
     stack: ['PyTorch', 'YOLOv8', 'SAM', 'OpenCV', 'MOG2', 'CLAHE', 'MiDaS', 'CVAT'],
-    metric: ['0.815', 'pooled F1'],
+    metric: ['0.815', 'F1 score'],
     problem:
-      'Armoured vehicles raise dust when they move and smoke when they fire, so they are hardest to see exactly when detection matters. Operational imagery is classified, so the data had to be built from public datasets and hand-annotated archival video.',
+      'Tanks kick up dust when they move and smoke when they fire, so they are hardest to see exactly when it matters. Real military footage is classified, so I had to build the dataset from public data and archival video that I labelled myself.',
     approach: [
-      'Seven-stage pipeline: CLAHE → YOLOv8s → geometric gates → SAM → mask gating → temporal reuse → outline overlay, with MOG2 running alongside.',
-      'Four data routes tried: public Roboflow corpus and archival video adopted; Blender renders and ControlNet + Stable Diffusion abandoned with measured reasons (domain gap p < 10⁻¹⁹).',
-      'Seven-variant ablation on a 300-frame held-out set with bootstrap CIs and McNemar tests. Scoring 300 frames means processing 1,364 in sequence because MOG2 is stateful.',
+      'A seven-step pipeline: [[CLAHE]] → [[YOLOv8s]] → size checks → [[SAM]] → mask checks → frame smoothing → outline, with [[MOG2]] background subtraction alongside.',
+      'Tried four ways to get data. Kept the public [[Roboflow]] dataset and archival video. Dropped [[Blender]] renders and [[Stable Diffusion + ControlNet]] after measuring how different they were from real footage (p < 10⁻¹⁹).',
+      'Compared seven versions on 300 held-out frames with [[bootstrap CIs]] and [[McNemar’s test]].',
     ],
     results: [
-      'Pooled F1 0.594 → 0.815 with the detector architecture never changed.',
-      'Re-run after pinning the environment: all 300 frames identical, F1 matching to six decimal places.',
-      'Paper co-authored with Dr. Vaibhav Gupta, submitted to an Elsevier journal (IF 9.4).',
+      'F1 went from 0.594 to 0.815 without changing the model.',
+      'Re-ran everything on a pinned environment and got the same numbers to six decimal places.',
+      'Paper co-written with Dr. Vaibhav Gupta, submitted to an Elsevier journal (IF 9.4).',
     ],
-    honest: 'Eight low-level signals were tested to separate vehicle from dust; seven failed. Small, distant vehicles fused with dust remain unsolved, and the pipeline is not real-time (SAM costs ~25–30× on CPU).',
+    honest: 'I tested eight simple image signals to separate tank from dust and seven didn’t work. Small, far-away tanks in dust are still unsolved, and it doesn’t run in real time yet (SAM is the slow part).',
   },
   {
     id: 'rag',
-    title: 'RAG Teaching Assistant for Lecture Video',
-    kicker: 'Major project · team of 3',
+    title: 'AI Teaching Assistant for Lecture Videos',
+    kicker: 'Final-year project, team of 3',
     status: 'In progress',
     cat: 'ai',
     icon: BookOpen,
-    blurb: 'Ask a question about a lecture library and get an answer grounded in what was taught, with the exact video and timestamp.',
-    stack: ['Python', 'FFmpeg', 'Whisper / WhisperX', 'Embeddings', 'Vector DB', 'Cross-encoder', 'LLM'],
-    metric: ['t=mm:ss', 'cited answers'],
+    blurb: 'Ask a question about a set of lecture videos and get an answer from what was actually taught, with a link to the [[exact timestamp]]. Built on [[RAG]].',
+    stack: ['Python', 'FFmpeg', 'Whisper', 'WhisperX', 'Embeddings', 'Vector DB', 'Re-ranking', 'LLM'],
+    metric: ['mm:ss', 'timestamped answers'],
     problem:
-      'Video can’t be searched by what was said. General chatbots answer from training data, not from the course, and may hallucinate. Text-only course RAG systems can’t send a learner back into a fifty-minute recording.',
+      'You can’t search a video for what was said in it. ChatGPT-style bots answer from general knowledge, not from your course, and sometimes make things up. Students need an answer and the exact spot in the lecture to check it.',
     approach: [
-      'Offline: FFmpeg audio extraction → Whisper transcription with segment timings (WhisperX alignment where precision matters) → overlapping chunks that keep video ID and start/end time → embeddings in a vector database.',
-      'Online: embed the question → semantic search → cross-encoder re-ranking → a prompt that answers only from retrieved context and says so when it can’t.',
-      'Every answer carries the source video and a clickable timestamp.',
+      'Extract audio with [[FFmpeg]], transcribe with [[Whisper]] (and [[WhisperX]] for precise timings), split into overlapping chunks that keep the video ID and timestamps, then store [[embeddings]] in a [[vector database]].',
+      'At question time: [[semantic search]], then [[cross-encoder re-ranking]], then an LLM prompt that only answers from the retrieved text and says “I don’t know” when it can’t.',
+      'Each answer links to the video and the time it came from.',
     ],
     results: [
-      'Phase I (Oct 2026): problem framing, literature survey and research gap complete.',
-      'Evaluation planned on retrieval accuracy, timestamp precision, faithfulness, refusal correctness and latency.',
+      'Phase 1 done (Oct 2026): problem definition, literature review and research gap.',
+      'We will measure retrieval accuracy, timestamp precision, faithfulness, correct refusals and response time.',
     ],
-    honest: 'Works from the spoken track only; reasoning over slides and diagrams is left for later.',
+    honest: 'Works from the audio only for now. Understanding slides and diagrams is for later.',
   },
   {
     id: 'edgeguard',
     title: 'EdgeGuard: IoT Security Gateway',
-    kicker: 'Systems · Security',
+    kicker: 'Network security',
     status: 'Built',
     cat: 'systems',
     icon: Network,
-    blurb: 'A network-edge intrusion prevention system that blocks malicious traffic without inspecting private payloads.',
+    blurb: 'Blocks malicious traffic to IoT devices without reading anyone’s private data. Built with [[Python + Scapy]] and a [[Flutter]] dashboard.',
     stack: ['Python', 'Scapy', 'SQLite', 'Flutter', 'Dart', 'WebSockets'],
-    metric: ['0', 'payloads inspected'],
-    problem: 'IoT devices need protection at the edge, but deep packet inspection reads private data.',
+    metric: ['0', 'payloads read'],
+    problem: 'IoT devices need protection, but inspecting every packet’s contents means reading private data.',
     approach: [
-      'Multi-threaded packet analyser in Python and Scapy that flags transport-layer anomalies and connection spikes.',
-      'Real-time threat log in SQLite with indexing tuned for fast IP blocking.',
-      'Flutter admin dashboard over WebSockets for live monitoring and instant node isolation.',
+      'A [[multi-threaded packet analyser]] in [[Scapy]] that spots unusual transport-layer behaviour and connection spikes.',
+      'Threats logged in [[SQLite]] with indexes tuned so IPs can be blocked fast.',
+      'A [[Flutter]] admin dashboard over [[WebSockets]] to watch traffic live and cut off a device instantly.',
     ],
-    results: ['Blocks on behaviour, not content: privacy by design.'],
+    results: ['Blocks based on behaviour, not content, so private data stays private.'],
   },
   {
     id: 'drowsy',
-    title: 'Driver Drowsiness Detection & Smart Alert',
-    kicker: 'Computer vision · Routing',
+    title: 'Driver Drowsiness Detection',
+    kicker: 'Computer vision + maps',
     status: 'Built',
     cat: 'ai',
     icon: Gauge,
-    blurb: 'Watches the driver’s eyes in real time, raises an alarm on fatigue, and routes to the nearest place to stop.',
+    blurb: 'A camera watches the driver’s eyes with [[OpenCV + Dlib]], sounds an alarm when they get drowsy, and finds the nearest place to stop using [[Dijkstra’s algorithm]].',
     stack: ['Python', 'OpenCV', 'Dlib', 'Flask', 'Folium', 'OSMnx', 'NetworkX'],
     metric: ['EAR', '+ Dijkstra'],
-    problem: 'A tired driver needs two things at once: a warning, and somewhere safe to stop.',
+    problem: 'A sleepy driver needs a warning and a safe place to pull over, both at once.',
     approach: [
-      'Eye aspect ratio and facial-landmark tracking with OpenCV and Dlib; audio and mobile alerts fire only when fatigue holds across consecutive frames.',
-      'Dijkstra’s algorithm over OpenStreetMap data finds the nearest rest area, served through Flask with interactive Folium maps.',
+      'Tracks the [[eye aspect ratio]] and facial landmarks with [[OpenCV]] and [[Dlib]]. The alarm only goes off if drowsiness lasts several frames, to avoid false alarms.',
+      'Runs [[Dijkstra’s algorithm]] on [[OpenStreetMap]] data to find the nearest rest stop, shown on a [[Flask]] page with [[Folium]] maps.',
     ],
-    results: ['Detection and routing in one loop: alert, then a route.'],
+    results: ['Detects drowsiness and suggests where to stop in one flow.'],
   },
   {
     id: 'jorose',
-    title: 'JoroSe: Grocery Commerce App',
-    kicker: 'My own project · full stack',
+    title: 'JoroSe: Grocery Delivery App',
+    kicker: 'My own project',
     status: 'In progress',
     cat: 'fullstack',
     icon: Smartphone,
-    blurb: 'A full grocery app, admin panel and API, built end to end. Working demo running on Android.',
+    blurb: 'A full grocery app with a customer app in [[React Native]], an admin panel in [[React]] and a [[Node.js]] backend. The demo runs on Android.',
     stack: ['React Native', 'Expo', 'Node.js', 'Express', 'SQLite', 'React', 'Vite'],
     metric: ['47', 'passing tests'],
-    problem: 'Build a complete, store-ready grocery product: customer app, operations panel and backend.',
+    problem: 'I wanted to build a complete, store-ready product on my own: the app, the admin side and the backend.',
     approach: [
-      'Customer app: login, catalogue, search, cart, coupons, addresses, checkout, order tracking, wallet, wishlist.',
-      'Extras: paste-a-list, budget mode, recipes, subscriptions, price alerts, loyalty coins, delivery slots, Hindi, dark mode.',
-      'Admin panel for products, categories, orders, coupons, banners, recipes, customers and settings.',
+      'Customer app in [[React Native + Expo]]: login, search, cart, coupons, addresses, checkout, order tracking, wallet and wishlist.',
+      'Extras like paste-a-shopping-list, budget mode, recipes, subscriptions, price alerts, delivery slots, Hindi and dark mode.',
+      'Admin panel in [[React + Vite]] and an [[Express]] API with [[SQLite]].',
     ],
-    results: ['193 seeded products, 100 with real pack photos from Open Food Facts.', '47 passing tests on billing and coupon rules.'],
-    honest: 'Payments, OTP login, hosting and delivery are still simulated or local. Next: phone testing, real catalogue, Razorpay, cloud Postgres, then a closed store test.',
+    results: ['193 products loaded, 100 with real photos from Open Food Facts.', '[[47 automated tests]] for billing and coupon rules.'],
+    honest: 'Payments, OTP login and hosting are still demo versions. Next: test on phones, add Razorpay, move to a cloud database, then a closed beta on the Play Store.',
   },
   {
     id: 'seafarers',
-    title: 'TeamSeafarers: Staging QA',
-    kicker: 'Freelance · QA with Claude',
+    title: 'TeamSeafarers: Website Testing',
+    kicker: 'Freelance QA',
     status: 'Delivered',
     cat: 'qa',
     icon: Bug,
-    blurb: 'End-to-end test of a two-portal course-booking platform with real payment flows in test mode.',
-    stack: ['Claude', 'Browser automation', 'Razorpay', 'Boundary testing'],
-    metric: ['19', 'defects found'],
-    problem: 'Decide whether a booking-and-payment build was ready to release.',
+    blurb: 'Tested a course-booking site end to end, including real payment flows, using [[Claude for browser automation]]. Found 19 bugs.',
+    stack: ['Claude', 'Browser automation', 'Razorpay', 'Test design'],
+    metric: ['19', 'bugs found'],
+    problem: 'The client needed to know if their booking and payment system was ready to launch.',
     approach: [
-      'Tested as a real institute and a real candidate, Parts A to Z of the client’s reference sheet.',
-      'Claude drove navigation, data entry and verification; I handled logins, OTPs and all payments myself.',
-      'Cross-checked every booking across Manage Seafarers, Batch Management, Payment Management and Invoices.',
+      'Tested as a real institute and a real student, following the client’s A-to-Z test sheet.',
+      '[[Claude]] handled clicking, typing and checking pages. I did the logins, OTPs and payments myself.',
+      'After every booking, I checked that it showed up correctly in four different admin pages.',
     ],
-    results: ['~290 checks, 19 defects (6 high), ~35 observations.', 'Clear call: fix six high-severity defects and re-test before release.'],
+    results: ['About 290 checks, 19 bugs (6 high severity) and 35 other notes.', 'My recommendation: fix the six serious bugs and test again before launch.'],
   },
   {
     id: 'portal',
-    title: 'IRDE Internship Management Portal',
-    kicker: 'DRDO · part-time',
+    title: 'IRDE Internship Portal',
+    kicker: 'DRDO, part-time',
     status: 'Built',
     cat: 'fullstack',
     icon: Layers,
-    blurb: 'A web portal for managing internships at IRDE, built for my mentor.',
+    blurb: 'A web portal to manage internships at IRDE, built with [[React]], [[Express]] and [[MongoDB]] for my mentor.',
     stack: ['React', 'Vite', 'Express', 'MongoDB'],
     metric: ['MERN', 'stack'],
-    problem: 'Internship administration at the establishment needed a proper tool.',
-    approach: ['React + Vite front end on an Express API with MongoDB.'],
-    results: ['Delivered alongside the research internship.'],
+    problem: 'The lab needed a better way to manage its interns.',
+    approach: ['[[React + Vite]] front end on an [[Express]] API with [[MongoDB]].'],
+    results: ['Built alongside my research internship.'],
   },
   {
     id: 'drone',
     title: 'Drone Takeover Simulation',
-    kicker: 'Simulation · counter-UAS',
+    kicker: 'Simulation',
     status: 'In progress',
     cat: 'systems',
     icon: Plane,
-    blurb: 'Simulating jamming a drone, taking over its control, and landing it wherever we choose.',
+    blurb: 'Simulating how to jam a drone, take over its controls and land it where we want, using [[QGroundControl]].',
     stack: ['QGroundControl', 'Drone simulation'],
     metric: ['WIP', ''],
-    problem: 'Rogue drones need to be stopped and brought down safely, not just detected.',
-    approach: ['Simulated flight with QGroundControl to model jamming and a controlled forced landing.'],
-    results: ['Currently being built.'],
+    problem: 'A rogue drone needs to be brought down safely, not just spotted.',
+    approach: ['Simulating jamming and a controlled forced landing in [[QGroundControl]].'],
+    results: ['Still being built.'],
   },
   {
     id: 'habit',
     title: 'HabitNow',
-    kicker: 'Mobile',
+    kicker: 'Mobile app',
     status: 'Built',
     cat: 'fullstack',
     icon: Clock,
-    blurb: 'A habit-tracking mobile app.',
+    blurb: 'A [[mobile app]] for tracking daily habits.',
     stack: ['Mobile app'],
     metric: ['', ''],
-    problem: 'Track daily habits on the phone.',
-    approach: ['Habit tracking mobile app.'],
+    problem: 'Keep track of daily habits on your phone.',
+    approach: ['A habit-tracking mobile app.'],
     results: [],
   },
   {
     id: 'clothing',
-    title: 'Women Clothing Store',
-    kicker: 'Learning build · e-commerce',
+    title: 'Women’s Clothing Store',
+    kicker: 'Learning project',
     status: 'Built',
     cat: 'fullstack',
     icon: Sparkles,
-    blurb: 'A Myntra-style fashion e-commerce clone, built to learn how a storefront fits together.',
-    stack: ['Web', 'E-commerce UI'],
+    blurb: 'A Myntra-style [[e-commerce]] site I built to learn how online stores work.',
+    stack: ['Web', 'E-commerce'],
     metric: ['', ''],
-    problem: 'Learn storefront patterns: catalogue, product pages and cart.',
-    approach: ['Myntra-style clone focused on women’s clothing.'],
+    problem: 'Learn how a shopping site fits together: catalogue, product pages and cart.',
+    approach: ['A Myntra-style store for women’s clothing.'],
     results: [],
   },
 ];
@@ -310,89 +312,138 @@ const PROJECTS = [
 const CATS = [
   ['all', 'All'],
   ['ai', 'AI & vision'],
-  ['systems', 'Systems & security'],
-  ['fullstack', 'Full stack & mobile'],
-  ['qa', 'QA'],
+  ['systems', 'Security & systems'],
+  ['fullstack', 'Apps & web'],
+  ['qa', 'Testing'],
 ];
 
 const JOURNEY = [
   {
     stage: 'First programs',
     icon: Terminal,
-    text: 'Where it started: small tools and games to learn how code behaves.',
+    text: 'Small games and tools I made while learning to code.',
     items: ['tic tac toe', 'snake game', 'pdf to word', 'text to handwritten', 'Jarvis AI', 'code reviewer'],
   },
   {
-    stage: 'Mobile with Flutter',
+    stage: 'Flutter apps',
     icon: Smartphone,
-    text: 'Learning Dart and Flutter one app at a time, from first widget to live data.',
+    text: 'Learning Dart and Flutter, one small app at a time.',
     items: ['basic dart', 'my_first_app', 'dice', 'xylophone', 'bmi_calculator', 'card_connect', 'twist_counter', 'clima', 'weather_app', 'currency_convertor', 'flutter_chat_app'],
   },
   {
     stage: 'Web & full stack',
     icon: Layers,
-    text: 'Moving to the web and to real backends. 2024: cloud course from IIT Kharagpur, React session at GDG, first place in a 7-day contest.',
-    items: ['mern-demo-chat', 'service_now', 'Women Clothing', 'HabitNow', 'Cyber security internship · 2024'],
+    text: 'Moving to the web and real backends. In 2024 I also did a Google Cloud course from IIT Kharagpur, a React session at GDG, and won a 7-day coding contest.',
+    items: ['mern-demo-chat', 'service_now', 'Women’s Clothing', 'HabitNow', 'Cyber security internship (2024)'],
   },
   {
     stage: 'Systems & AI',
     icon: Cpu,
-    text: 'Building things that see, decide and defend.',
-    items: ['Driver Drowsiness Detection', 'EdgeGuard IoT gateway'],
+    text: 'Projects that see, decide and defend.',
+    items: ['Driver Drowsiness Detection', 'EdgeGuard'],
   },
   {
-    stage: 'Research & production',
+    stage: 'Research & real work',
     icon: Rocket,
-    text: '2026: defence research, a paper under review, paid client work, and products of my own.',
-    items: ['DRDO research internship', 'Elsevier submission', 'IRDE portal', 'TeamSeafarers QA', 'JoroSe', 'RAG assistant', 'Drone takeover sim'],
+    text: '2026: research at DRDO, a paper, freelance work and my own products.',
+    items: ['DRDO internship', 'Elsevier paper', 'IRDE portal', 'TeamSeafarers testing', 'JoroSe', 'RAG assistant', 'Drone simulation'],
     now: true,
   },
 ];
 
+const AI_TOOLS = ['Claude', 'Claude Code', 'CodeRabbit', 'GitHub Copilot', 'ChatGPT', 'GitHub', 'Vercel'];
+
+const AI_SKILLS = [
+  {
+    icon: Bot,
+    title: 'Agentic coding',
+    body: 'I give [[Claude Code]] a full task and let it run: plan, write code, run tests, fix and repeat. I review the result instead of typing every line.',
+    proof: 'Built JoroSe’s app, admin panel and API this way',
+  },
+  {
+    icon: GitBranch,
+    title: 'AI PR review',
+    body: 'I use [[CodeRabbit]] to review pull requests with AI, so bugs and style issues get flagged before I merge.',
+    proof: '',
+  },
+  {
+    icon: Rocket,
+    title: 'Deployment',
+    body: 'Push to GitHub, [[Vercel]] builds and deploys automatically. This site deploys itself on every push to main.',
+    proof: 'This portfolio',
+  },
+  {
+    icon: Bug,
+    title: 'AI-driven testing',
+    body: 'Using [[Claude with browser automation]] to run hundreds of test cases on a real website, while I handle logins and payments.',
+    proof: 'TeamSeafarers: 290 checks, 19 bugs',
+  },
+  {
+    icon: BookOpen,
+    title: 'RAG & LLM apps',
+    body: 'Building apps on top of LLMs: [[retrieval]], [[embeddings]], [[re-ranking]] and prompts that refuse to make things up.',
+    proof: 'AI Teaching Assistant',
+  },
+  {
+    icon: Sparkles,
+    title: 'Everyday AI pair programming',
+    body: 'I use [[ChatGPT]], [[Claude]] and [[GitHub Copilot]] for debugging, docs and repetitive work. It cuts the time on routine tasks by roughly a third.',
+    proof: '',
+  },
+];
+
 const SKILLS = [
-  { group: 'Machine learning & vision', icon: Brain, items: [['PyTorch', 'tank'], ['YOLOv8 / Ultralytics', 'tank'], ['Segment Anything', 'tank'], ['OpenCV', 'tank, drowsy'], ['Dlib', 'drowsy'], ['NumPy', 'tank'], ['RAG pipelines', 'rag'], ['Ablation & stats testing', 'tank']] },
+  { group: 'Machine learning & vision', icon: Brain, items: [['PyTorch', 'tank'], ['YOLOv8', 'tank'], ['Segment Anything', 'tank'], ['OpenCV', 'tank, drowsy'], ['Dlib', 'drowsy'], ['NumPy', 'tank'], ['RAG', 'rag'], ['Statistical testing', 'tank']] },
   { group: 'Languages', icon: Terminal, items: [['Python', 'tank, edgeguard, drowsy'], ['C', ''], ['C++', ''], ['Dart', 'edgeguard']] },
-  { group: 'App & web', icon: Smartphone, items: [['Flutter', 'edgeguard'], ['React', 'portal, jorose'], ['React Native + Expo', 'jorose'], ['Node / Express', 'portal, jorose'], ['Flask', 'drowsy'], ['WebSockets', 'edgeguard']] },
-  { group: 'Data & storage', icon: Database, items: [['MongoDB', 'portal'], ['SQLite', 'edgeguard, jorose'], ['MySQL', ''], ['Hive', '']] },
-  { group: 'Security & networks', icon: ShieldCheck, items: [['Scapy', 'edgeguard'], ['Intrusion prevention', 'edgeguard'], ['Graph routing (OSMnx)', 'drowsy']] },
-  { group: 'Tools & practice', icon: Hammer, items: [['Claude Code', 'seafarers, jorose'], ['Git', ''], ['CVAT', 'tank'], ['Blender', 'tank'], ['LaTeX', 'tank'], ['Linux', ''], ['Android Studio', ''], ['Xcode', ''], ['End-to-end QA', 'seafarers']] },
+  { group: 'Apps & web', icon: Smartphone, items: [['Flutter', 'edgeguard'], ['React', 'portal, jorose'], ['React Native', 'jorose'], ['Node / Express', 'portal, jorose'], ['Flask', 'drowsy'], ['WebSockets', 'edgeguard']] },
+  { group: 'Databases', icon: Database, items: [['MongoDB', 'portal'], ['SQLite', 'edgeguard, jorose'], ['MySQL', ''], ['Hive', '']] },
+  { group: 'Security & networks', icon: ShieldCheck, items: [['Scapy', 'edgeguard'], ['Intrusion prevention', 'edgeguard'], ['Graph routing', 'drowsy']] },
+  { group: 'Tools', icon: Hammer, items: [['Git', ''], ['CVAT', 'tank'], ['Blender', 'tank'], ['LaTeX', 'tank'], ['Linux', ''], ['Android Studio', ''], ['Xcode', ''], ['Manual & E2E testing', 'seafarers']] },
 ];
 
 const CERTS = [
   {
-    id: 'drdo', title: 'Certificate of Student’s Internship', issuer: 'IRDE, DRDO · Ministry of Defence', when: 'Jun 2026 – Aug 2026',
+    id: 'drdo', title: 'Student Internship Certificate', issuer: 'IRDE, DRDO, Ministry of Defence', when: 'Jun 2026 – Aug 2026',
     img: DRDO, featured: true, icon: Radar,
     rows: [['Duration', '10 Jun 2026 – 25 Aug 2026'], ['Project', 'Image Reconstruction of Occluded Armoured Vehicles in Dusty Environment Using Segmentation Approach'], ['Performance', 'Outstanding'], ['Signed by', 'Vaibhav Gupta, Technical Officer ‘C’, for Director'], ['Certificate no.', '4136']],
   },
   {
-    id: 'ie', title: 'Internship in Cyber Security', issuer: 'InternsElite', when: 'May 2024 – Jul 2024', img: INTERNSELITE, icon: ShieldCheck,
+    id: 'ie', title: 'Cyber Security Internship', issuer: 'InternsElite', when: 'May 2024 – Jul 2024', img: INTERNSELITE, icon: ShieldCheck,
     rows: [['Duration', '5 May 2024 – 20 Jul 2024'], ['Issued', '22 Jul 2024'], ['Certificate ID', 'IT/2024/CS-T9/3386']],
   },
   {
-    id: 'nptel', title: 'Google Cloud Computing Foundations', issuer: 'NPTEL · IIT Kharagpur', when: 'Aug 2024 – Oct 2024', img: NPTEL, icon: Award,
-    rows: [['Course', '8-week course, funded by the MoE, Govt. of India'], ['Status', 'Certified'], ['Roll no.', 'NPTEL24CS131S550300193']],
+    id: 'nptel', title: 'Google Cloud Computing Foundations', issuer: 'NPTEL, IIT Kharagpur', when: 'Aug 2024 – Oct 2024', img: NPTEL, icon: Award,
+    rows: [['Course', '8 weeks, funded by the Ministry of Education'], ['Status', 'Certified'], ['Roll no.', 'NPTEL24CS131S550300193']],
   },
   {
-    id: 'nxt', title: 'NxtCode 7 Under 7: 7-Day Milestone', issuer: 'NxtWave · CCBP 4.0 Academy', when: 'Sep 2024', img: NXT, icon: Trophy,
-    rows: [['Recognition', 'Certificate of Accomplishment for the 7-day milestone'], ['Issued', '1 Oct 2024']],
+    id: 'nxt', title: 'NxtCode 7 Under 7: 7-Day Milestone', issuer: 'NxtWave, CCBP 4.0 Academy', when: 'Sep 2024', img: NXT, icon: Trophy,
+    rows: [['Recognition', 'Certificate of Accomplishment for completing all 7 days'], ['Issued', '1 Oct 2024']],
     extra: NXTP,
   },
   {
-    id: 'gdg', title: 'Deep Dive into React Fundamentals', issuer: 'Google Developer Groups on Campus, Graphic Era', when: 'Nov 2024', img: GDG, icon: Award,
-    rows: [['Type', 'Offline session, certificate of participation'], ['Issued', '13 Nov 2024']],
+    id: 'gdg', title: 'Deep Dive into React Fundamentals', issuer: 'Google Developer Groups, Graphic Era', when: 'Nov 2024', img: GDG, icon: Award,
+    rows: [['Type', 'In-person session, participation certificate'], ['Issued', '13 Nov 2024']],
   },
 ];
 
 const ACHIEVEMENTS = [
   ['400+', 'problems solved on LeetCode'],
-  ['1st', 'place in a 7-day NxtWave coding contest, against 300+ participants'],
-  ['Winner', 'Daytona developer community technical rapid-fire, hosted at IIT Delhi'],
-  ['1st', 'place, college culinary competition. Yes, really.'],
+  ['1st', 'in a 7-day NxtWave coding contest with 300+ participants'],
+  ['Winner', 'Daytona tech rapid-fire round at IIT Delhi'],
+  ['1st', 'in my college’s cooking competition'],
 ];
 
 /* ───────────────────────────── HELPERS ───────────────────────────── */
 
 const cx = (...a) => a.filter(Boolean).join(' ');
+
+// Renders [[skill]] markers as highlighted key skills
+const Rich = ({ text }) => (
+  <>{String(text).split(/(\[\[.*?\]\])/g).map((part, i) =>
+    part.startsWith('[[')
+      ? <mark key={i} className="rounded-[4px] bg-emerald-400/[0.09] px-[3px] py-px font-medium text-emerald-200 [box-decoration-break:clone]">{part.slice(2, -2)}</mark>
+      : part)}</>
+);
 
 function useReveal() {
   const ref = useRef(null);
@@ -467,9 +518,8 @@ const Status = ({ s }) => {
 function SectionHead({ id, label, title, sub }) {
   return (
     <Reveal className="mb-10 max-w-3xl md:mb-14">
-      <p className="mb-3 flex items-center gap-2 font-mono text-[13px] text-emerald-300/90"><span className="text-slate-500">~/</span>{label}</p>
       <h2 id={id + '-title'} className="text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-[44px]">{title}</h2>
-      {sub && <p className="mt-4 text-[17px] leading-relaxed text-slate-400">{sub}</p>}
+      {sub && <p className="mt-4 text-[17px] leading-relaxed text-slate-300">{sub}</p>}
     </Reveal>
   );
 }
@@ -600,14 +650,15 @@ function TerminalCard({ onOpenProject, onResume }) {
   const inp = useRef(null);
   useEffect(() => { body.current && (body.current.scrollTop = body.current.scrollHeight); }, [lines]);
   const cmds = {
-    help: () => ['whoami · now · paper · projects · stack · resume · contact · clear', 'try: open tank, open rag, open edgeguard, sudo hire keshav'],
-    whoami: () => ['Keshav Goel. Final-year B.Tech CSE, Graphic Era Hill University (CGPA 8.40).', 'Research intern at IRDE, DRDO. Builds vision, AI and full-stack systems.'],
+    help: () => ['whoami · now · paper · projects · stack · ai · resume · contact · clear', 'try: open tank, open rag, open edgeguard, sudo hire keshav'],
+    whoami: () => ['Keshav Goel. Final-year B.Tech CSE at Graphic Era Hill University (CGPA 8.40).', 'Research intern at IRDE, DRDO. I build computer vision, AI and full-stack projects.'],
     now: () => ['▸ RAG teaching assistant (major project)', '▸ JoroSe grocery app, running on Android', '▸ Drone takeover simulation'],
     paper: () => ['“Image Reconstruction of Occluded Armoured Vehicles in Dusty Environment', ' Using Segmentation Approach” · K. Goel, V. Gupta', 'Status: submitted to an Elsevier journal (IF 9.4)'],
     projects: () => PROJECTS.map((p) => `${p.id.padEnd(10, ' ')} ${p.title}`),
     stack: () => ['python  pytorch  yolov8  sam  opencv  flutter  react  express  mongodb  scapy'],
     resume: () => { onResume(); return ['opening résumé…']; },
     contact: () => { setTimeout(() => go('contact'), 300); return [`${LINKS.email} · scrolling to contact…`]; },
+    ai: () => [AI_TOOLS.join('  ').toLowerCase()],
     ls: () => ['research/  projects/  journey/  credentials/  contact/'],
   };
   const exec = (raw) => {
@@ -666,16 +717,16 @@ function Hero({ onOpenProject, onResume }) {
         <div>
           <div className="animate-rise mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-1 text-[13px] text-emerald-200">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
-            Final-year B.Tech CSE · open to roles
+            Final-year B.Tech CSE · open to work
           </div>
           <h1 className="animate-rise text-balance text-[44px] font-semibold leading-[1.02] tracking-tight text-white [animation-delay:80ms] sm:text-6xl lg:text-[72px]">
             Keshav Goel
           </h1>
           <p className="animate-rise mt-5 max-w-xl text-balance text-xl leading-snug text-slate-200 [animation-delay:160ms] md:text-2xl">
-            I build vision, AI and full-stack systems, and I measure whether they actually work.
+            I build computer vision, AI and full-stack projects, and I test them properly.
           </p>
-          <p className="animate-rise mt-4 max-w-xl text-[16px] leading-relaxed text-slate-400 [animation-delay:240ms]">
-            Research intern at <span className="text-slate-200">IRDE, DRDO</span>, where my pipeline lifted F1 from 0.594 to 0.815 and became a paper now submitted to an Elsevier journal. I ship end to end, with Claude as my engineering partner.
+          <p className="animate-rise mt-4 max-w-xl text-[16px] leading-relaxed text-slate-300 [animation-delay:240ms]">
+            This summer I interned at <span className="text-slate-100">IRDE, DRDO</span>. I improved a tank detection model from 0.594 to 0.815 F1 and co-wrote a paper on it, now submitted to an Elsevier journal. I use AI tools like Claude Code and CodeRabbit to build and ship faster.
           </p>
           <div className="animate-rise mt-8 flex flex-wrap gap-3 [animation-delay:320ms]">
             <button onClick={() => go('projects')} className="group inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-400 px-5 text-sm font-semibold text-black transition hover:bg-emerald-300 hover:shadow-[0_0_30px_-5px_rgba(52,211,153,0.7)]">
@@ -698,13 +749,8 @@ function Hero({ onOpenProject, onResume }) {
               {['left-3 top-3 border-l border-t', 'right-3 top-3 border-r border-t', 'left-3 bottom-3 border-l border-b', 'right-3 bottom-3 border-r border-b'].map((c) => (
                 <span key={c} className={cx('pointer-events-none absolute h-5 w-5 border-emerald-300/70', c)} />
               ))}
-              <div className="absolute left-4 right-4 top-4 flex items-start justify-between gap-3">
-                <div className="rounded-lg bg-black/50 px-2.5 py-1.5 font-mono text-[11px] leading-4 text-emerald-200 backdrop-blur">
-                  subject: keshav_goel<br />class: engineer · conf 0.99
-                </div>
-                <div className="rounded-lg bg-black/50 px-2.5 py-1.5 text-right font-mono text-[11px] leading-4 text-slate-300 backdrop-blur">Dehradun, IN</div>
-              </div>
-            </div>
+              <div className="absolute right-4 top-4 rounded-lg bg-black/50 px-2.5 py-1 text-[12px] text-slate-200 backdrop-blur">Dehradun, India</div>
+                        </div>
             <div className="relative -mt-16 px-3 sm:px-6">
               <TerminalCard onOpenProject={onOpenProject} onResume={onResume} />
             </div>
@@ -731,7 +777,7 @@ function Hero({ onOpenProject, onResume }) {
 function Experience() {
   return (
     <section id="work" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <SectionHead id="work" label="experience" title="Where I’ve done the work" sub="A defence research lab, a paying client, and the internships that got me there." />
+      <SectionHead id="work" label="experience" title="Experience" sub="A defence research lab, a freelance client and my first internship." />
       <ol className="relative ml-3 border-l border-white/10 md:ml-4">
         {EXPERIENCE.map((e, k) => (
           <Reveal as="li" key={k} delay={k * 60} className="relative mb-10 pl-8 last:mb-0 md:pl-12">
@@ -747,11 +793,11 @@ function Experience() {
                   <span className="whitespace-nowrap font-mono text-[13px] text-slate-400">{e.when}</span>
                 </div>
               </div>
-              <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-slate-300">{e.summary}</p>
+              <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-slate-200"><Rich text={e.summary} /></p>
               {e.points.length > 0 && (
                 <ul className="mt-4 space-y-2.5">
                   {e.points.map((p, j) => (
-                    <li key={j} className="flex gap-3 text-[15px] leading-relaxed text-slate-400"><ChevronRight className="mt-1 h-4 w-4 flex-none text-emerald-400/70" />{p}</li>
+                    <li key={j} className="flex gap-3 text-[15px] leading-relaxed text-slate-300"><ChevronRight className="mt-1 h-4 w-4 flex-none text-emerald-400/70" /><span><Rich text={p} /></span></li>
                   ))}
                 </ul>
               )}
@@ -791,16 +837,16 @@ function Research({ onOpen }) {
   return (
     <section id="research" className="relative border-y border-white/[0.06] bg-gradient-to-b from-white/[0.015] to-transparent">
       <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-        <SectionHead id="research" label="research · irde-drdo" title="Same model, better data: F1 from 0.594 to 0.815"
-          sub="Detecting armoured vehicles hidden by their own dust and smoke. The detector was never changed. Every point of improvement came from finding and fixing what was wrong with the data." />
+        <SectionHead id="research" label="research · irde-drdo" title="Same model, better data"
+          sub="At DRDO I worked on spotting tanks hidden in dust and smoke. I never changed the model. All of the improvement, from 0.594 to 0.815 F1, came from finding and fixing problems in the data." />
 
         <div className="grid gap-5 lg:grid-cols-[1.25fr_.75fr]">
           <Reveal>
             <Glass className="h-full p-5 md:p-7">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-semibold text-white">Seven-variant ablation</h3>
-                  <p className="text-[13px] text-slate-500">Pooled F1 on 300 held-out frames. Click a bar.</p>
+                  <h3 className="font-semibold text-white">Seven versions compared</h3>
+                  <p className="text-[13px] text-slate-500">F1 score on 300 test frames. Click a bar.</p>
                 </div>
                 <Tag tone="accent">bootstrap CI · McNemar</Tag>
               </div>
@@ -832,8 +878,8 @@ function Research({ onOpen }) {
 
           <Reveal delay={100}>
             <Glass className="h-full p-5 md:p-7">
-              <h3 className="font-semibold text-white">The pipeline</h3>
-              <p className="mb-4 text-[13px] text-slate-500">Each stage fails visibly rather than guessing.</p>
+              <h3 className="font-semibold text-white">How the pipeline works</h3>
+              <p className="mb-4 text-[13px] text-slate-500">Each step would rather show nothing than guess wrong.</p>
               <ol className="space-y-1">
                 {PIPELINE.map(([c, s, d], k) => (
                   <li key={c}>
@@ -846,18 +892,18 @@ function Research({ onOpen }) {
                   </li>
                 ))}
               </ol>
-              <p className="mt-3 border-t border-white/[0.06] pt-3 text-[13px] text-slate-500">MOG2 background subtraction runs alongside, so 300 test frames need 1,364 processed in order.</p>
+              <p className="mt-3 border-t border-white/[0.06] pt-3 text-[13px] text-slate-500">MOG2 background subtraction runs alongside, so scoring 300 test frames means processing 1,364 frames in order.</p>
             </Glass>
           </Reveal>
         </div>
 
-        <Reveal className="mt-12"><h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-white"><TriangleAlert className="h-5 w-5 text-amber-300" />What the data was hiding, and the results that argue against me</h3></Reveal>
+        <Reveal className="mt-12"><h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-white"><TriangleAlert className="h-5 w-5 text-amber-300" />What went wrong, and what I learned</h3></Reveal>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FINDINGS.map((f, k) => (
             <Reveal key={k} delay={k * 70}>
               <Glass className="h-full p-5 transition duration-300 hover:-translate-y-1 hover:border-amber-300/25">
                 <h4 className="text-[15px] font-semibold leading-snug text-white">{f.title}</h4>
-                <p className="mt-2 text-[14px] leading-relaxed text-slate-400">{f.body}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-300">{f.body}</p>
               </Glass>
             </Reveal>
           ))}
@@ -869,10 +915,10 @@ function Research({ onOpen }) {
               <span className="grid h-11 w-11 flex-none place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><FileText className="h-5 w-5" /></span>
               <div>
                 <p className="text-[15px] font-medium text-white">Image Reconstruction of Occluded Armoured Vehicles in Dusty Environment Using Segmentation Approach</p>
-                <p className="mt-1 text-[14px] text-slate-400">K. Goel, V. Gupta (IRDE, DRDO) · submitted to an Elsevier journal, impact factor 9.4 · 26 references</p>
+                <p className="mt-1 text-[14px] text-slate-400">Keshav Goel, Vaibhav Gupta (IRDE, DRDO). Submitted to an Elsevier journal, impact factor 9.4.</p>
               </div>
             </div>
-            <button onClick={onOpen} className="inline-flex h-11 flex-none items-center gap-2 rounded-xl border border-white/15 px-4 text-sm text-white transition hover:border-emerald-400/40 hover:bg-emerald-400/10">Full case study <ArrowUpRight className="h-4 w-4" /></button>
+            <button onClick={onOpen} className="inline-flex h-11 flex-none items-center gap-2 rounded-xl border border-white/15 px-4 text-sm text-white transition hover:border-emerald-400/40 hover:bg-emerald-400/10">Project details <ArrowUpRight className="h-4 w-4" /></button>
           </Glass>
         </Reveal>
       </div>
@@ -895,12 +941,12 @@ function ProjectCard({ p, onOpen, k }) {
         </div>
         <p className="relative mt-5 font-mono text-[12px] text-slate-500">{p.kicker}</p>
         <h3 className="relative mt-1 text-[18px] font-semibold leading-snug text-white">{p.title}</h3>
-        <p className="relative mt-2 flex-1 text-[14px] leading-relaxed text-slate-400">{p.blurb}</p>
+        <p className="relative mt-2 flex-1 text-[15px] leading-relaxed text-slate-300"><Rich text={p.blurb} /></p>
         {p.metric[0] && (
           <div className="relative mt-4 flex items-baseline gap-2"><span className="font-mono text-xl text-emerald-300">{p.metric[0]}</span><span className="text-[13px] text-slate-500">{p.metric[1]}</span></div>
         )}
         <div className="relative mt-4 flex flex-wrap gap-1.5">{p.stack.slice(0, 4).map((s) => <Tag key={s}>{s}</Tag>)}{p.stack.length > 4 && <Tag>+{p.stack.length - 4}</Tag>}</div>
-        <span className="relative mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-300 transition group-hover:text-emerald-300">Read case study <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" /></span>
+        <span className="relative mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-300 transition group-hover:text-emerald-300">View details <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" /></span>
       </button>
     </Reveal>
   );
@@ -911,7 +957,7 @@ function Projects({ onOpen }) {
   const list = PROJECTS.filter((p) => cat === 'all' || p.cat === cat);
   return (
     <section id="projects" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <SectionHead id="projects" label="projects" title="Things I’ve built, and what they proved" sub="Each card opens a case study: the problem, how it was built, the results, and what is still honestly unfinished." />
+      <SectionHead id="projects" label="projects" title="Projects" sub="Click a project to see the problem, how I built it and the results. Key skills are highlighted in green." />
       <Reveal className="mb-8 -mx-5 overflow-x-auto px-5">
         <div className="flex w-max gap-2" role="tablist">
           {CATS.map(([id, l]) => {
@@ -938,20 +984,20 @@ function ProjectPanel({ p, onClose }) {
       {p && (
         <>
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/[0.06] bg-[#0d0f14]/90 px-5 py-3 backdrop-blur-xl md:px-7">
-            <span className="font-mono text-[12px] text-slate-500">case-study/{p.id}</span>
+            <span className="text-[13px] text-slate-500">Project details</span>
             <CloseBtn onClick={onClose} />
           </div>
           <div className="px-5 pb-10 pt-6 md:px-7">
             <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><p.icon className="h-5 w-5" /></span><Status s={p.status} /></div>
             <p className="mt-5 font-mono text-[12px] text-slate-500">{p.kicker}</p>
             <h3 className="mt-1 text-balance text-2xl font-semibold leading-tight text-white md:text-3xl">{p.title}</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-slate-300">{p.blurb}</p>
+            <p className="mt-3 text-[16px] leading-relaxed text-slate-200"><Rich text={p.blurb} /></p>
             <div className="mt-5 flex flex-wrap gap-1.5">{p.stack.map((s) => <Tag key={s}>{s}</Tag>)}</div>
 
-            {[['Problem', <p key="a" className="text-[15px] leading-relaxed text-slate-400">{p.problem}</p>],
-              ['How it was built', <ul key="b" className="space-y-2.5">{p.approach.map((a, k) => <li key={k} className="flex gap-3 text-[15px] leading-relaxed text-slate-400"><ChevronRight className="mt-1 h-4 w-4 flex-none text-emerald-400/70" />{a}</li>)}</ul>],
-              p.results.length > 0 && ['Results', <ul key="c" className="space-y-2.5">{p.results.map((a, k) => <li key={k} className="flex gap-3 text-[15px] leading-relaxed text-slate-300"><Check className="mt-1 h-4 w-4 flex-none text-emerald-300" />{a}</li>)}</ul>],
-              p.honest && ['What’s honestly unfinished', <p key="d" className="rounded-xl bg-amber-400/[0.06] p-4 text-[15px] leading-relaxed text-amber-100/80 ring-1 ring-amber-300/15">{p.honest}</p>],
+            {[['Problem', <p key="a" className="text-[15px] leading-relaxed text-slate-300">{p.problem}</p>],
+              ['How it was built', <ul key="b" className="space-y-2.5">{p.approach.map((a, k) => <li key={k} className="flex gap-3 text-[15px] leading-relaxed text-slate-300"><ChevronRight className="mt-1 h-4 w-4 flex-none text-emerald-400/70" /><span><Rich text={a} /></span></li>)}</ul>],
+              p.results.length > 0 && ['Results', <ul key="c" className="space-y-2.5">{p.results.map((a, k) => <li key={k} className="flex gap-3 text-[15px] leading-relaxed text-slate-300"><Check className="mt-1 h-4 w-4 flex-none text-emerald-300" /><span><Rich text={a} /></span></li>)}</ul>],
+              p.honest && ['Limitations and next steps', <p key="d" className="rounded-xl bg-amber-400/[0.06] p-4 text-[15px] leading-relaxed text-amber-100/80 ring-1 ring-amber-300/15">{p.honest}</p>],
             ].filter(Boolean).map(([h, body]) => (
               <div key={h} className="mt-8"><h4 className="mb-3 text-[13px] font-medium text-emerald-300">{h}</h4>{body}</div>
             ))}
@@ -973,9 +1019,9 @@ function Journey() {
   const [open, setOpen] = useState(4);
   const total = JOURNEY.reduce((a, j) => a + j.items.length, 0);
   return (
-    <section id="journey" className="border-y border-white/[0.06] bg-white/[0.012]">
+    <section id="journey">
       <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-        <SectionHead id="journey" label="journey" title="From tic-tac-toe to a defence lab" sub={`${total} builds, in the order I learned them. The small ones are here on purpose: they are how I got good.`} />
+        <SectionHead id="journey" label="journey" title="From tic-tac-toe to DRDO" sub={`Everything I’ve built while learning, ${total} projects in order. The small ones are how I got here.`} />
         <div className="relative">
           <div className="absolute left-0 right-0 top-[22px] hidden h-px bg-white/10 md:block" />
           <div className="absolute left-0 top-[22px] hidden h-px origin-left bg-gradient-to-r from-emerald-400/0 via-emerald-400/60 to-emerald-400 md:block" style={{ width: `${(open / (JOURNEY.length - 1)) * 100}%`, transition: 'width .5s ease' }} />
@@ -989,7 +1035,7 @@ function Journey() {
                   </span>
                   <span>
                     <span className={cx('block text-[15px] font-medium transition', open === k ? 'text-white' : 'text-slate-400 group-hover:text-slate-200')}>{j.stage}</span>
-                    <span className="font-mono text-[12px] text-slate-500">{j.items.length} builds{j.now ? ' · now' : ''}</span>
+                    <span className="font-mono text-[12px] text-slate-500">{j.items.length} projects{j.now ? ' · now' : ''}</span>
                   </span>
                 </button>
               </Reveal>
@@ -1014,41 +1060,52 @@ function Journey() {
 /* ───────────────────────────── AI-NATIVE ───────────────────────────── */
 
 function AINative() {
-  const steps = [
-    [Search, 'Scope', 'Turn a vague ask into a test plan, spec or acceptance list before any code.'],
-    [Bot, 'Delegate', 'Run Claude autonomously across code, browser and documents for hours-long tasks.'],
-    [ShieldCheck, 'Verify', 'Check every claim against the real output: frames, screens, test results, not summaries.'],
-    [FileText, 'Report', 'Ship a write-up a client or reviewer can act on: defects, numbers, next steps.'],
-  ];
-  const proof = [
-    ['TeamSeafarers QA', 'Claude drove ~290 browser checks across two portals; I kept logins, OTPs and payments in human hands.', '19 defects · 34-page report'],
-    ['JoroSe', 'Customer app, admin panel and API built end to end with Claude Code, with tests on billing and coupons.', '3 apps · 47 tests'],
-    ['Research workflow', 'Evaluation harness, ablation runs and write-up for the DRDO study, with every number traced to a file.', 'F1 reproducible to 6 d.p.'],
+  const flow = [
+    ['Plan', 'Write down what done looks like'],
+    ['Build', 'Claude Code writes and runs it'],
+    ['Review', 'CodeRabbit reviews the PR'],
+    ['Ship', 'Vercel deploys on merge'],
   ];
   return (
-    <section id="ai" className="relative overflow-hidden">
+    <section id="ai" className="relative overflow-hidden border-y border-white/[0.06] bg-white/[0.012]">
       <div className="pointer-events-none absolute right-0 top-20 h-80 w-80 animate-drift rounded-full bg-emerald-500/10 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-5 py-20 md:py-28">
-        <SectionHead id="ai" label="ai-native" title="Claude is my engineering team, and I run it like one"
-          sub="Eight months of daily, hands-on work with Claude at its full depth: autonomous agent runs, browser automation, full-stack builds and research write-ups. I don’t use AI to autocomplete. I use it to deliver whole projects, and I stay accountable for every result." />
-        <div className="grid gap-4 md:grid-cols-4">
-          {steps.map(([I, t, d], k) => (
-            <Reveal key={t} delay={k * 70}>
-              <Glass className="group h-full p-5 transition duration-300 hover:border-emerald-400/25">
-                <div className="flex items-center justify-between"><I className="h-5 w-5 text-emerald-300" /><span className="font-mono text-[12px] text-slate-600">step {k + 1}/4</span></div>
-                <h3 className="mt-4 font-semibold text-white">{t}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-slate-400">{d}</p>
-              </Glass>
-            </Reveal>
-          ))}
-        </div>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          {proof.map(([t, d, m], k) => (
-            <Reveal key={t} delay={k * 70}>
-              <Glass className="h-full p-5 md:p-6">
-                <p className="font-mono text-[12px] text-emerald-300">{m}</p>
-                <h3 className="mt-2 text-[17px] font-semibold text-white">{t}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-slate-400">{d}</p>
+        <SectionHead id="ai" title="AI toolkit"
+          sub="I’ve used Claude every day for the last eight months, for real projects, not just autocomplete. Here’s how AI fits into the way I build, review and ship." />
+
+        <Reveal>
+          <div className="mb-8 flex flex-wrap gap-2">
+            {AI_TOOLS.map((t) => (
+              <span key={t} className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[14px] text-slate-100 transition hover:border-emerald-400/40 hover:text-emerald-200">{t}</span>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <Glass className="mb-4 p-4 md:p-5">
+            <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {flow.map(([t, d], k) => (
+                <li key={t} className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-emerald-400/10 text-[14px] font-semibold text-emerald-300">{k + 1}</span>
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-semibold text-white">{t}</span>
+                    <span className="block text-[13px] text-slate-400">{d}</span>
+                  </span>
+                  {k < flow.length - 1 && <ArrowRight className="ml-auto hidden h-4 w-4 flex-none text-slate-600 lg:block" />}
+                </li>
+              ))}
+            </ol>
+          </Glass>
+        </Reveal>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {AI_SKILLS.map((a, k) => (
+            <Reveal key={a.title} delay={(k % 3) * 70}>
+              <Glass className="group flex h-full flex-col p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald-400/30 md:p-6">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300 transition group-hover:scale-110"><a.icon className="h-5 w-5" /></span>
+                <h3 className="mt-4 text-[17px] font-semibold text-white">{a.title}</h3>
+                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-slate-300"><Rich text={a.body} /></p>
+                {a.proof && <p className="mt-4 border-t border-white/[0.06] pt-3 text-[13px] text-slate-400"><span className="text-emerald-300">Used in:</span> {a.proof}</p>}
               </Glass>
             </Reveal>
           ))}
@@ -1065,7 +1122,7 @@ function Skills({ onOpen }) {
   const byId = useMemo(() => Object.fromEntries(PROJECTS.map((p) => [p.id, p])), []);
   return (
     <section id="skills" className="mx-auto max-w-6xl px-5 pb-20 md:pb-28">
-      <SectionHead id="skills" label="stack" title="Skills, each tied to where I used it" sub="Hover or tap a skill to see the project that proves it." />
+      <SectionHead id="skills" label="stack" title="Skills" sub="Tap a skill to see where I used it." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SKILLS.map((g, k) => (
           <Reveal key={g.group} delay={(k % 3) * 70}>
@@ -1089,7 +1146,7 @@ function Skills({ onOpen }) {
                   const ids = it[1].split(',').map((x) => x.trim()).filter(Boolean);
                   return ids.length ? (
                     <span className="animate-fade text-slate-400">Used in{' '}{ids.map((id, j) => byId[id] ? <button key={id} onClick={() => onOpen(byId[id])} className="text-emerald-300 underline-offset-4 hover:underline">{byId[id].title.split(':')[0]}{j < ids.length - 1 ? ', ' : ''}</button> : null)}</span>
-                  ) : <span className="animate-fade text-slate-500">Core coursework and practice.</span>;
+                  ) : <span className="animate-fade text-slate-500">From coursework and practice.</span>;
                 })()}
               </div>
             </Glass>
@@ -1107,7 +1164,7 @@ function Credentials() {
   return (
     <section id="credentials" className="border-y border-white/[0.06] bg-white/[0.012]">
       <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-        <SectionHead id="credentials" label="credentials" title="Certificates and wins" sub="Click any certificate to see the original and its details." />
+        <SectionHead id="credentials" label="credentials" title="Certificates and achievements" sub="Click a certificate to see the original." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CERTS.map((x, k) => (
             <Reveal key={x.id} delay={(k % 3) * 70} className={x.featured ? 'sm:col-span-2 lg:col-span-1 lg:row-span-2' : ''}>
@@ -1147,7 +1204,7 @@ function Credentials() {
         {c && (
           <>
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/[0.06] bg-[#0d0f14]/90 px-5 py-3 backdrop-blur-xl">
-              <span className="font-mono text-[12px] text-slate-500">credential/{c.id}</span><CloseBtn onClick={() => setC(null)} />
+              <span className="text-[13px] text-slate-500">Certificate</span><CloseBtn onClick={() => setC(null)} />
             </div>
             <div className="p-5 md:p-7">
               <img src={c.img} alt={c.title + ' certificate'} className="w-full rounded-xl ring-1 ring-white/10" />
@@ -1180,7 +1237,7 @@ function Contact() {
     <section id="contact" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
       <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr]">
         <div>
-          <SectionHead id="contact" label="contact" title="Let’s build something that has to work" sub="Open to roles and projects in computer vision, AI engineering and full-stack development. The fastest way to reach me is email." />
+          <SectionHead id="contact" label="contact" title="Get in touch" sub="I’m looking for roles in computer vision, AI and full-stack development. Email is the quickest way to reach me." />
           <Reveal className="space-y-3">
             <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
               <Mail className="h-5 w-5 flex-none text-emerald-300" />
@@ -1233,9 +1290,9 @@ function Resume({ open, onClose }) {
       <div className="p-5 md:p-7">
         <h3 className="text-2xl font-semibold text-white">Keshav Goel</h3>
         <p className="mt-1 text-[14px] text-slate-400">B.Tech CSE, Graphic Era Hill University, Dehradun · CGPA 8.40/10</p>
-        {[['Experience', ['Research Intern, IRDE DRDO Dehradun · Jun–Aug 2026 · rated Outstanding', 'Freelance QA, TeamSeafarers · Oct 2026', 'Developer, IRDE Internship Management Portal (part-time)', 'Cyber Security Intern, InternsElite · May–Jul 2024']],
+        {[['Experience', ['Research Intern, IRDE DRDO Dehradun · Jun–Aug 2026 · rated Outstanding', 'Freelance QA tester, TeamSeafarers · Oct 2026', 'Developer, IRDE Internship Management Portal (part-time)', 'Cyber Security Intern, InternsElite · May–Jul 2024']],
           ['Research', ['Image Reconstruction of Occluded Armoured Vehicles in Dusty Environment Using Segmentation Approach · submitted to an Elsevier journal (IF 9.4)']],
-          ['Selected projects', ['EdgeGuard IoT security gateway', 'Driver drowsiness detection & smart alert', 'RAG teaching assistant (in progress)', 'JoroSe grocery app (in progress)']],
+          ['Selected projects', ['EdgeGuard IoT security gateway', 'Driver drowsiness detection', 'AI teaching assistant for lecture videos (in progress)', 'JoroSe grocery app (in progress)']],
           ['Education', ['B.Tech CSE · 2023–present · 8.40/10', 'Class XII, CBSE · 2023 · 89.00%', 'Class X, CBSE · 2021 · 80.20%']],
         ].map(([h, xs]) => (
           <div key={h} className="mt-6">
@@ -1269,7 +1326,8 @@ export default function App() {
   const actions = useMemo(() => [
     ...NAV.map(([id, l]) => ({ label: l, hint: 'section', icon: ChevronRight, run: () => go(id) })),
     { label: 'Skills', hint: 'section', icon: ChevronRight, run: () => go('skills') },
-    ...PROJECTS.map((p) => ({ label: p.title, hint: 'case study', icon: p.icon, run: () => setProj(p) })),
+    { label: 'AI skills: Claude Code, CodeRabbit, Vercel', hint: 'section', icon: Bot, run: () => go('ai') },
+    ...PROJECTS.map((p) => ({ label: p.title, hint: 'project', icon: p.icon, run: () => setProj(p) })),
     { label: 'Résumé', hint: 'open', icon: FileText, run: openResume },
     { label: 'GitHub & LinkedIn', hint: 'links', icon: Workflow, run: () => go('contact') },
     { label: 'Email Keshav', hint: LINKS.email, icon: Mail, run: () => go('contact') },
@@ -1283,15 +1341,15 @@ export default function App() {
         <Experience />
         <Research onOpen={() => setProj(PROJECTS[0])} />
         <Projects onOpen={setProj} />
-        <Journey />
         <AINative />
+        <Journey />
         <Skills onOpen={setProj} />
         <Credentials />
         <Contact />
       </main>
       <footer className="border-t border-white/[0.06]">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-[13px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 Keshav Goel · Designed and engineered in Dehradun.</span>
+          <span>© 2026 Keshav Goel. Built in Dehradun.</span>
           <span className="font-mono">React · Tailwind · Lucide · press <kbd className="rounded bg-white/10 px-1.5 text-slate-300">⌘K</kbd></span>
         </div>
       </footer>
