@@ -363,8 +363,8 @@ const AI_SKILLS = [
   {
     icon: GitBranch,
     title: 'AI PR review',
-    body: 'I use [[CodeRabbit]] to review pull requests with AI, so bugs and style issues get flagged before I merge.',
-    proof: '',
+    body: 'Code that [[Claude Code]] writes for my projects goes through [[CodeRabbit]] for an AI review. It flags bugs and issues so I can fix them before merging.',
+    proof: 'Reviewing my Claude Code projects',
   },
   {
     icon: Rocket,
@@ -1063,7 +1063,7 @@ function AINative() {
   const flow = [
     ['Plan', 'Write down what done looks like'],
     ['Build', 'Claude Code writes and runs it'],
-    ['Review', 'CodeRabbit reviews the PR'],
+    ['Review', 'CodeRabbit reviews the code'],
     ['Ship', 'Vercel deploys on merge'],
   ];
   return (
